@@ -2,7 +2,6 @@
 const nextConfig = {
     output: 'export',
     distDir: 'out',
-    basePath: '/portfolio',
     images: {
         unoptimized: true,
     },

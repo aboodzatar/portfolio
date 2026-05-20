@@ -12,40 +12,10 @@ export default function Portfolio() {
   })
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errorMessage, setErrorMessage] = useState("")
+  const [activeFilter, setActiveFilter] = useState("all")
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setFormStatus("loading")
-    setErrorMessage("")
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      })
-
-      const data = await response.json()
-
-      if (response.ok) {
-        setFormStatus("success")
-        setFormData({ title: "", email: "", description: "" })
-      } else {
-        setFormStatus("error")
-        setErrorMessage(data.error || "Something went wrong. Please try again.")
-      }
-    } catch {
-      setFormStatus("error")
-      setErrorMessage("Network error. Please check your connection and try again.")
-    }
-  }
 
   useEffect(() => {
     // Smooth scrolling for navigation links
@@ -101,99 +71,215 @@ export default function Portfolio() {
   }, [])
 
   const skills = {
-    Backend: [".NET Core", "ASP.NET MVC", "RESTful APIs", "JWT Authentication & Authorization", "Secure CRUD Operations"],
-    Databases: ["PostgreSQL", "Microsoft SQL Server"],
-    Frontend: ["HTML5", "CSS3", "JavaScript", "Bootstrap"],
-    Mobile: ["Flutter (Dart)", "API Integration", "State Management"],
-    "Game Development": ["Unity (C#)", "2D/3D Architecture"],
-    Tools: ["Git/GitHub", "Visual Studio", "Android Studio", "Postman"],
+    "Backend (.NET)": ["ASP.NET Core (.NET 8/9)", "REST APIs", "WebSocket APIs", "JWT Auth & Identity", "Entity Framework Core", "Swagger"],
+    "Web Frontend": ["React", "Redux Toolkit", "React Router", "TailwindCSS", "Bootstrap", "Vite", "Axios", "HTML5/CSS3/JS"],
+    "Mobile (Flutter)": ["Flutter (Dart)", "GetX", "Riverpod", "Provider", "Hive", "Dio", "Google Maps", "Firebase"],
+    Databases: ["PostgreSQL", "SQL Server", "Cloud Firestore", "Hive"],
+    "Cloud & DevOps": ["AWS S3", "Firebase Admin SDK", "Git/GitHub", "Docker (Basic)"],
+    "AI & Tools": ["Prompt Engineering (Very Good)", "AI Integration", "Postman", "Swagger", "Visual Studio", "Android Studio", "VS Code"],
   }
 
   const projects = [
+    // ── Massar Platform ──────────────────────────────────────────────────
     {
-      title: "iTeam",
-      subtitle: "Full-Stack Web Application",
+      group: "massar",
+      title: "Massar Web Frontend",
+      subtitle: "React / Vite — Marketplace Web Interface",
       description: [
-        "Developed a secure backend API using ASP.NET Core with JWT authentication and multi-role authorization (Admin/User).",
-        "Built a responsive frontend using ASP.NET MVC, HTML, CSS, JavaScript, and Bootstrap.",
-        "Implemented secure CRUD operations with PostgreSQL database integration.",
+        "Developed a responsive, high-performance web interface for a marketplace platform using React and Vite. Engineered scalable state management with Redux Toolkit, implemented dynamic routing via React Router, and crafted modern, accessible UI components leveraging a combination of TailwindCSS and React-Bootstrap."
       ],
-      tags: ["ASP.NET Core", "PostgreSQL", "JWT", "Bootstrap"],
+      tags: ["React", "Vite", "Redux Toolkit", "React Router", "TailwindCSS"],
+      githubLink: "",
+      isPrivate: true,
     },
     {
-      title: "iTeam - Mobile Version",
-      subtitle: "Cross-Platform Mobile Application",
+      group: "massar",
+      title: "Massar Backend API",
+      subtitle: ".NET 8 / ASP.NET Core — Marketplace REST API",
       description: [
-        "Developed a Flutter-based mobile application extending the iTeam web platform functionality.",
-        "Integrated with the existing ASP.NET Core backend API for seamless data synchronization.",
-        "Implemented state management and responsive UI components for optimal mobile experience.",
+        "Built a secure and scalable RESTful API for the Massar marketplace using ASP.NET Core and PostgreSQL. Engineered robust features including JWT authentication, BCrypt password hashing, and seamless AWS S3 integration for efficient cloud storage of user media and assets."
       ],
-      tags: ["Flutter", "Dart", "API Integration", "Mobile UI"],
+      tags: [".NET 8", "ASP.NET Core", "PostgreSQL", "JWT", "AWS S3", "EF Core"],
+      githubLink: "",
+      isPrivate: true,
     },
     {
-      title: "ITNation",
-      subtitle: "Full-Stack Web Application",
+      group: "massar",
+      title: "Massar Mobile App",
+      subtitle: "Flutter — Cross-Platform Marketplace App",
       description: [
-        "Engineered a production-ready API featuring role-based access control and token-based security.",
+        "Developed a feature-rich, cross-platform mobile application for a marketplace platform using Flutter and Riverpod for scalable state management. Integrated complex location-based services via Google Maps and Geolocator, while streamlining network requests with Dio and implementing seamless media file handling for users and service providers."
+      ],
+      tags: ["Flutter", "Riverpod", "Google Maps", "Dio", "Geolocator"],
+      githubLink: "",
+      isPrivate: true,
+    },
+    {
+      group: "massar",
+      title: "Massar Admin Dashboard",
+      subtitle: "React / Vite — Platform Admin Portal",
+      description: [
+        "Developed the administrative web portal for the Massar platform using React and Vite. Designed a clean, responsive user interface utilizing Bootstrap and integrated secure API communications via Axios to enable comprehensive management of marketplace activities and user data."
+      ],
+      tags: ["React", "Vite", "Bootstrap", "Axios"],
+      githubLink: "",
+      isPrivate: true,
+    },
+    // ── AI Visual Assistant ───────────────────────────────────────────────
+    {
+      group: "ai",
+      title: "AI Visual Assistant for the Visually Impaired",
+      subtitle: "Flutter / Provider — Accessibility App",
+      description: [
+        "Engineered an accessible mobile application designed to assist visually impaired users using Flutter and Provider. Integrated native device hardware (Camera, Speech-to-Text, and Text-to-Speech) alongside WebSockets to process real-time voice commands and deliver AI-driven auditory feedback about the user's surroundings."
+      ],
+      tags: ["Flutter", "Provider", "WebSocket", "STT/TTS", "Gemini AI", "Accessibility"],
+      githubLink: "https://github.com/aboodzatar",
+      isPrivate: false,
+    },
+    {
+      group: "ai",
+      title: "AI Visual Assistant Backend",
+      subtitle: ".NET 8 / ASP.NET Core — WebSocket + Gemini Vision API",
+      description: [
+        "Designed and implemented a scalable RESTful and WebSocket API using C# and ASP.NET Core. The backend orchestrates a complex processing pipeline featuring Base64 image validation, real-time data streaming, and direct integration with Google's Gemini Vision AI to deliver rapid auditory feedback to the companion mobile app."
+      ],
+      tags: [".NET 8", "WebSocket", "Gemini Vision AI", "REST API", "C#"],
+      githubLink: "https://github.com/aboodzatar",
+      isPrivate: false,
+    },
+    // ── Ghusun IoT ────────────────────────────────────────────────────────
+    {
+      group: "ghusun",
+      title: "Ghusun — Smart Greenhouse IoT Mobile App",
+      subtitle: "Flutter — Smart Farming Mobile Frontend",
+      description: [
+        "Developed the cross-platform mobile frontend for an IoT-based smart greenhouse system. Integrated with a custom ASP.NET Core backend and Firebase Cloud Messaging to provide farmers with real-time sensor dashboards, manual actuator controls, and predictive crop insights powered by Google's Gemini AI."
+      ],
+      tags: ["Flutter", "Firebase FCM", "IoT", "Gemini AI", "Real-time"],
+      githubLink: "",
+      isPrivate: true,
+    },
+    {
+      group: "ghusun",
+      title: "Ghusun API Core Backend",
+      subtitle: ".NET 9 / ASP.NET Core — Scalable IoT REST API",
+      description: [
+        "Architected a robust, highly scalable RESTful API for an IoT greenhouse ecosystem using ASP.NET Core (.NET 9) and PostgreSQL with Entity Framework Core. Implemented secure JWT-based identity authentication and integrated the Firebase Admin SDK to push real-time automation alerts and sensor notifications to mobile clients."
+      ],
+      tags: [".NET 9", "ASP.NET Core", "PostgreSQL", "JWT", "Firebase Admin", "EF Core"],
+      githubLink: "",
+      isPrivate: true,
+    },
+    // ── Flutter Apps ─────────────────────────────────────────────────────
+    {
+      group: "flutter",
+      title: "Tawjihi / University Guide App",
+      subtitle: "Flutter / GetX — Educational App with Google AI & i18n",
+      description: [
+        "Developed a cross-platform educational application using Flutter and GetX for state management. The app integrates with Google Generative AI to provide smart insights and features a comprehensive Jordanian university education dataset to guide high school (Tawjihi) graduates. Implemented secure local storage and internationalization (i18n) for a robust, bilingual user experience."
+      ],
+      tags: ["Flutter", "GetX", "Google Generative AI", "i18n", "Secure Storage"],
+      githubLink: "https://github.com/aboodzatar",
+      isPrivate: false,
+    },
+    {
+      group: "flutter",
+      title: "Offline Expense Tracker",
+      subtitle: "Flutter / GetX — Offline-First Finance App",
+      description: [
+        "Built a robust, offline-first personal finance application using Flutter and GetX for reactive state management. Implemented efficient local data persistence with Hive database and created interactive visual dashboards using fl_chart to help users seamlessly track and categorize their daily expenses."
+      ],
+      tags: ["Flutter", "GetX", "Hive", "fl_chart", "Offline-First"],
+      githubLink: "https://github.com/aboodzatar",
+      isPrivate: false,
+    },
+    {
+      group: "flutter",
+      title: "Cloud-Integrated Flutter Application",
+      subtitle: "Flutter / Firebase — Full-Stack Cloud App",
+      description: [
+        "Developed a dynamic, full-stack Flutter application utilizing GetX state management and the complete Firebase ecosystem. Implemented secure user authentication, real-time NoSQL database operations via Cloud Firestore, and seamless media uploads with Firebase Storage. Enhanced the user interface with interactive elements like Lottie animations and a rating system."
+      ],
+      tags: ["Flutter", "GetX", "Firebase Auth", "Firestore", "Lottie"],
+      githubLink: "https://github.com/aboodzatar",
+      isPrivate: false,
+    },
+    // ── Web & .NET ────────────────────────────────────────────────────────
+    {
+      group: "web",
+      title: "iTeam System",
+      subtitle: "ASP.NET Core — Secure MVC + REST API",
+      description: [
+        "Delivered a secure full-stack web app with role-based JWT authentication (Admin/User) using ASP.NET Core MVC.",
+        "Designed PostgreSQL schema and implemented full CRUD operations with Entity Framework Core.",
+        "Accompanied by a Flutter mobile client that consumes the same REST API.",
+      ],
+      tags: ["ASP.NET Core", "PostgreSQL", "JWT", "EF Core", "Flutter"],
+      githubLink: "",
+      isPrivate: true,
+    },
+    {
+      group: "web",
+      title: "ITNation API",
+      subtitle: "ASP.NET Core — Production REST API",
+      description: [
+        "Engineered a production-ready REST API with token-based security and role-based access control.",
         "Designed a dynamic MVC frontend with real-time data rendering and an optimized user interface.",
       ],
-      tags: ["ASP.NET MVC", "API", "Security", "UI/UX"],
-    },
-    {
-      title: "Tawjeeh",
-      subtitle: "Fintech Mobile Application (JoPACC 2025)",
-      description: [
-        "Integrated a Flutter frontend with sandbox banking APIs for a unified account management interface.",
-        "Developed complex UI components and data visualization for multi-bank transaction overviews.",
-      ],
-      tags: ["Flutter", "Fintech", "Banking API", "Data Visualization"],
-    },
-    {
-      title: "Smart Greenhouse System",
-      subtitle: "IoT + AI Project (In Progress)",
-      description: [
-        "Architecting an AI-controlled greenhouse utilizing environmental sensors and hardware integration.",
-        "Developing a companion Flutter mobile app for real-time monitoring and remote hardware control.",
-      ],
-      tags: ["IoT", "AI", "Flutter", "Hardware"],
-    },
-    {
-      title: "Unity Games Portfolio",
-      subtitle: "Game Development",
-      description: [
-        "Developed 4 games (2× 3D, 2× 2D) using C# and Unity, demonstrating advanced OOP principles and game architecture skills.",
-      ],
-      tags: ["Unity", "C#", "3D Games", "2D Games"],
+      tags: ["ASP.NET Core", "REST API", "JWT", "Security", "MVC"],
+      githubLink: "",
+      isPrivate: true,
     },
   ]
 
   const achievements = [
     {
       title: "JoPACC 2025",
-      description: "National programming competition; developed a fintech solution for banking integration.",
+      description: "National Fintech programming competition — built a Flutter banking integration app with sandbox APIs and data visualization.",
+      icon: "bi-trophy-fill",
     },
     {
       title: "ACM-JUCPC",
-      description: "Participant in the Jordan University Competitive Programming Contest.",
+      description: "Participant in the Jordan University Competitive Programming Contest, solving algorithmic challenges under time pressure.",
+      icon: "bi-code-slash",
     },
     {
-      title: "Problem-Solving",
-      description: "Active participant in university-level algorithm challenges and competitive programming.",
+      title: "NonNerds Course Instructor",
+      description: "Published 2 paid courses (OOP in Java & Data Structures in C++) on NonNerds platform with 200+ enrolled students (2024–2026).",
+      icon: "bi-person-video3",
+    },
+    {
+      title: "YouTube Educator",
+      description: "@a.zforprograming — 600+ subscribers, 55K+ views, 65+ Arabic videos covering OOP, DSA, C++, Java, and project tutorials.",
+      icon: "bi-youtube",
     },
   ]
 
   const training = [
     {
+      title: "Mobile Developer Trainee",
+      organization: "Maysalward",
+      duration: "90 Hours",
+      description: "Intensive professional training in Flutter architecture, production mobile workflows, state management, and industry best practices.",
+    },
+    {
       title: ".NET Backend Development",
       organization: "UBA Jordan",
       duration: "1 Month",
-      description: "Hands-on training in enterprise-grade API development, database design, and industry security practices.",
+      description: "Enterprise-grade API development, database design, JWT security, and industry-standard coding practices.",
     },
     {
-      title: "Game Development",
-      organization: "Gaming Lab Jordan",
-      duration: "1 Week",
-      description: "Intensive workshop on the Unity development pipeline and advanced C# scripting.",
+      title: "Flutter Development Bootcamp",
+      organization: "Udemy",
+      duration: "Self-Paced",
+      description: "Comprehensive Flutter & Dart bootcamp covering widgets, state management, Firebase, APIs, and app publishing.",
+    },
+    {
+      title: "Full-Stack Web Development",
+      organization: "YouTube Self-Study",
+      duration: "Self-Paced",
+      description: "Extensive self-directed learning covering React, ASP.NET Core MVC, Entity Framework Core, and Web Dev fundamentals (HTML/CSS/JS/Bootstrap).",
     },
   ]
 
@@ -998,16 +1084,16 @@ export default function Portfolio() {
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-8 text-center">
-<div className="profile-image-container fade-in">
-                  {/* Replace "/profile.jpg" with your actual image path */}
-                  <img 
-                    src="/MYIMAGE.jpeg" 
-                    alt="Abood Zatar - Software Engineer"
-                    className="profile-image"
-                  />
-                </div>
+              <div className="profile-image-container fade-in">
+                {/* Replace "/profile.jpg" with your actual image path */}
+                <img
+                  src="/6600.jpeg"
+                  alt="Abood Zatar - Software Engineer"
+                  className="profile-image"
+                />
+              </div>
               <h1 className="hero-title fade-in">ABDALHADI ZATAR</h1>
-              <p className="hero-subtitle fade-in">Computer Science Student | Full-Stack Developer</p>
+              <p className="hero-subtitle fade-in">Fullstack & Mobile Developer | .NET · React · Flutter</p>
               <p className="hero-location fade-in">
                 <i className="bi bi-geo-alt-fill me-2"></i>
                 Amman, Jordan
@@ -1030,15 +1116,25 @@ export default function Portfolio() {
                   YouTube
                 </a>
               </div>
-              <div className="mt-4 fade-in">
-                <a 
-                  href="https://drive.google.com/file/d/1_rmhcA8tRemNafPKmN_R3U3YNCgRc6yX/view?usp=drive_link" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+              <div className="mt-4 fade-in" style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+                <a
+                  href="https://drive.google.com/file/d/18fnLb9r6ZPI8UGctjQa2vhegj3Oi1Y8z/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="download-cv-btn"
                 >
-                  <i className="bi bi-download me-2"></i>
-                  Download CV
+                  <i className="bi bi-file-earmark-person me-2"></i>
+                  Web CV
+                </a>
+                <a
+                  href="https://drive.google.com/file/d/1ru8LcmqahqYvUvTsJ_6fG_CjCnYLoQck/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="download-cv-btn"
+                  style={{ background: "linear-gradient(135deg, var(--secondary), #a855f7)" }}
+                >
+                  <i className="bi bi-phone me-2"></i>
+                  Mobile CV
                 </a>
               </div>
             </div>
@@ -1054,13 +1150,14 @@ export default function Portfolio() {
             <div className="col-lg-10">
               <div className="custom-card fade-in">
                 <p className="about-text">
-                  Top-ranked Computer Science student (<span className="highlight">GPA: 3.79, Top 4 in faculty</span>) at the 
-                  University of Jordan seeking a graduation training opportunity to apply full-stack development expertise 
-                  in <span className="highlight">.NET Core</span>, <span className="highlight">Flutter</span>, and secure API architecture. 
-                  Proven ability to deliver production-ready applications with JWT authentication, multi-role authorization, 
-                  and database integration. Passionate problem-solver with competition experience 
-                  (<span className="highlight">ACM, JUCPC, JoPACC</span>) and <span className="highlight">45,000+ views</span> on 
-                  technical YouTube content demonstrating strong communication and leadership skills.
+                  Top-ranked Computer Science student (<span className="highlight">GPA: 3.79, Top 4 in Faculty of IT</span>) at the
+                  University of Jordan with <span className="highlight">2+ years</span> building production applications.
+                  Delivered <span className="highlight">10+ full-stack projects</span> across
+                  <span className="highlight"> .NET Core</span>, <span className="highlight">React</span>, and <span className="highlight">Flutter</span> —
+                  featuring JWT auth, WebSocket APIs, Firebase, AWS S3, and AI integrations.
+                  Actively seeking a <span className="highlight">full-time position</span> as a Fullstack or Mobile Developer
+                  where I can ship real products and grow fast. Educator with <span className="highlight">55K+ YouTube views</span>
+                  and 200+ students taught, demonstrating strong communication skills and passion for technology.
                 </p>
               </div>
             </div>
@@ -1080,13 +1177,13 @@ export default function Portfolio() {
             </div>
             <div className="col-md-3 col-6">
               <div className="custom-card stat-card fade-in">
-                <div className="stat-number">5+</div>
+                <div className="stat-number">10+</div>
                 <div className="stat-label">Projects</div>
               </div>
             </div>
             <div className="col-md-3 col-6">
               <div className="custom-card stat-card fade-in">
-                <div className="stat-number">45K+</div>
+                <div className="stat-number">55K+</div>
                 <div className="stat-label">YouTube Views</div>
               </div>
             </div>
@@ -1138,25 +1235,107 @@ export default function Portfolio() {
       <section id="projects">
         <div className="container">
           <h2 className="section-title fade-in">Projects</h2>
+
+          {/* Filter Tabs */}
+          <div className="fade-in" style={{ display: "flex", gap: "0.6rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "2.5rem" }}>
+            {[
+              { id: "all", label: "All Projects", icon: "bi-grid-fill" },
+              { id: "massar", label: "Massar Platform", icon: "bi-shop" },
+              { id: "ai", label: "AI Visual Assistant", icon: "bi-robot" },
+              { id: "ghusun", label: "Ghusun IoT", icon: "bi-thermometer-half" },
+              { id: "flutter", label: "Flutter Apps", icon: "bi-phone-fill" },
+              { id: "web", label: "Web & .NET", icon: "bi-globe" },
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveFilter(tab.id)}
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: "0.4rem",
+                  padding: "0.5rem 1.1rem",
+                  borderRadius: "50px",
+                  border: activeFilter === tab.id ? "1px solid var(--primary)" : "1px solid var(--border-color)",
+                  background: activeFilter === tab.id ? "var(--primary)" : "var(--bg-card)",
+                  color: activeFilter === tab.id ? "var(--bg-dark)" : "var(--text-secondary)",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  transition: "all 0.3s ease",
+                  fontSize: "0.85rem",
+                }}
+              >
+                <i className={`bi ${tab.icon}`}></i>
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Project Count */}
+          <p className="fade-in" style={{ textAlign: "center", color: "var(--text-secondary)", marginBottom: "2rem", fontSize: "0.9rem" }}>
+            Showing {projects.filter(p => activeFilter === "all" || p.group === activeFilter).length} of {projects.length} projects
+          </p>
+
           <div className="row">
-            {projects.map((project, index) => (
-              <div className="col-lg-6 mb-4" key={index}>
-                <div className="custom-card project-card fade-in">
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-subtitle">{project.subtitle}</p>
-                  <ul className="project-description">
-                    {project.description.map((desc, i) => (
-                      <li key={i}>{desc}</li>
-                    ))}
-                  </ul>
-                  <div className="project-tags">
-                    {project.tags.map((tag) => (
-                      <span className="project-tag" key={tag}>{tag}</span>
-                    ))}
+            {projects
+              .filter(p => activeFilter === "all" || p.group === activeFilter)
+              .map((project, index) => (
+                <div className="col-lg-6 mb-4" key={index}>
+                  <div className="custom-card project-card fade-in">
+                    {/* Group label chip */}
+                    <div style={{ marginBottom: "0.75rem" }}>
+                      <span style={{
+                        fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em",
+                        background: project.group === "massar" ? "rgba(245,158,11,0.15)" :
+                          project.group === "ai" ? "rgba(168,85,247,0.15)" :
+                            project.group === "ghusun" ? "rgba(16,185,129,0.15)" :
+                              project.group === "flutter" ? "rgba(0,212,255,0.12)" :
+                                "rgba(124,58,237,0.15)",
+                        color: project.group === "massar" ? "#f59e0b" :
+                          project.group === "ai" ? "#a855f7" :
+                            project.group === "ghusun" ? "#10b981" :
+                              project.group === "flutter" ? "var(--primary)" :
+                                "var(--secondary)",
+                        padding: "0.2rem 0.65rem",
+                        borderRadius: "20px",
+                        border: "1px solid currentColor",
+                        opacity: 0.9,
+                      }}>
+                        {project.group === "massar" ? "Massar Platform" :
+                          project.group === "ai" ? "AI Visual Assistant" :
+                            project.group === "ghusun" ? "Ghusun IoT" :
+                              project.group === "flutter" ? "Flutter Apps" : "Web & .NET"}
+                      </span>
+                    </div>
+
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.25rem" }}>
+                      <h3 className="project-title" style={{ marginBottom: 0 }}>{project.title}</h3>
+                      {project.isPrivate ? (
+                        <span style={{ fontSize: "0.75rem", background: "rgba(161,161,170,0.15)", color: "var(--text-secondary)", padding: "0.2rem 0.6rem", borderRadius: "20px", border: "1px solid var(--border-color)", whiteSpace: "nowrap", marginLeft: "0.5rem", flexShrink: 0 }}>
+                          <i className="bi bi-lock-fill me-1"></i>Private
+                        </span>
+                      ) : project.githubLink ? (
+                        <a href={project.githubLink} target="_blank" rel="noopener noreferrer"
+                          style={{ fontSize: "0.75rem", background: "rgba(0,212,255,0.1)", color: "var(--primary)", padding: "0.2rem 0.6rem", borderRadius: "20px", border: "1px solid rgba(0,212,255,0.3)", textDecoration: "none", whiteSpace: "nowrap", marginLeft: "0.5rem", display: "inline-flex", alignItems: "center", gap: "0.3rem", transition: "all 0.3s ease", flexShrink: 0 }}
+                          onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.background = "var(--primary)"; (e.currentTarget as HTMLAnchorElement).style.color = "var(--bg-dark)"; }}
+                          onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.background = "rgba(0,212,255,0.1)"; (e.currentTarget as HTMLAnchorElement).style.color = "var(--primary)"; }}
+                        >
+                          <i className="bi bi-github"></i>GitHub
+                        </a>
+                      ) : null}
+                    </div>
+
+                    <p className="project-subtitle">{project.subtitle}</p>
+                    <ul className="project-description">
+                      {project.description.map((desc, i) => (
+                        <li key={i}>{desc}</li>
+                      ))}
+                    </ul>
+                    <div className="project-tags">
+                      {project.tags.map((tag) => (
+                        <span className="project-tag" key={tag}>{tag}</span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>
@@ -1197,11 +1376,11 @@ export default function Portfolio() {
           <h2 className="section-title fade-in">Competitions & Achievements</h2>
           <div className="row">
             {achievements.map((achievement, index) => (
-              <div className="col-lg-4 col-md-6 mb-4" key={index}>
+              <div className="col-lg-3 col-md-6 mb-4" key={index}>
                 <div className="custom-card fade-in">
                   <div className="achievement-card">
                     <div className="achievement-icon">
-                      <i className="bi bi-trophy-fill"></i>
+                      <i className={`bi ${achievement.icon}`}></i>
                     </div>
                     <div>
                       <h4 className="achievement-title">{achievement.title}</h4>
@@ -1218,7 +1397,7 @@ export default function Portfolio() {
       {/* Training Section */}
       <section style={{ background: "var(--bg-card)" }}>
         <div className="container">
-          <h2 className="section-title fade-in">Professional Training</h2>
+          <h2 className="section-title fade-in">Experience & Training</h2>
           <div className="row justify-content-center">
             {training.map((item, index) => (
               <div className="col-lg-5 col-md-6 mb-4" key={index}>
@@ -1247,27 +1426,27 @@ export default function Portfolio() {
                 </h3>
                 <div className="youtube-stats">
                   <div className="youtube-stat">
-                    <div className="youtube-stat-number">470+</div>
+                    <div className="youtube-stat-number">600+</div>
                     <div className="youtube-stat-label">Subscribers</div>
                   </div>
                   <div className="youtube-stat">
-                    <div className="youtube-stat-number">60+</div>
+                    <div className="youtube-stat-number">65+</div>
                     <div className="youtube-stat-label">Videos</div>
                   </div>
                   <div className="youtube-stat">
-                    <div className="youtube-stat-number">45K+</div>
+                    <div className="youtube-stat-number">55K+</div>
                     <div className="youtube-stat-label">Lifetime Views</div>
                   </div>
                 </div>
                 <p style={{ color: "var(--text-secondary)", marginBottom: "2rem" }}>
-                  Producing educational programming content in Arabic and English covering Flutter, .NET, Algorithms, 
-                  and project tutorials. Demonstrating the ability to explain complex technical concepts clearly—a 
+                  Producing educational programming content in Arabic and English covering Flutter, .NET, Algorithms,
+                  and project tutorials. Demonstrating the ability to explain complex technical concepts clearly—a
                   vital skill for team collaboration and client-facing roles.
                 </p>
-                <a 
-                  href="https://youtube.com/@a.zforprograming" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
+                <a
+                  href="https://youtube.com/@a.zforprograming"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="youtube-link"
                 >
                   <i className="bi bi-youtube"></i>
@@ -1310,8 +1489,8 @@ export default function Portfolio() {
                   <i className="bi bi-calendar-check-fill"></i>
                 </div>
                 <h4 className="contact-title">Availability</h4>
-                <p className="contact-info">full-time training | full-time job</p>
-                <p className="contact-info">Starting: March 1, 2026</p>
+                <p className="contact-info">Open to full-time opportunities</p>
+                <p className="contact-info" style={{ color: "var(--primary)", fontWeight: 600 }}>Available Immediately</p>
               </div>
             </div>
           </div>
